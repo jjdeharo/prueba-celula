@@ -22,7 +22,8 @@ no una aplicación, y todavía faltaban sus comentarios en las dos pruebas del 1
 - Las imágenes se amplían en un visor que crece desde la miniatura, con flechas para
   pasar de una a otra. Lo pidió Juanjo.
 - Solo entran dibujos hechos por un modelo. La imagen del Aprendizaje guiado de Gemini
-  (07-08-2025) se quitó: Juanjo confirmó que era una imagen de internet.
+  (07-08-2025) se quitó: Juanjo confirmó que era una imagen de internet. También se
+  quitó, a petición suya, la de Nano Banana Pro copiando un dibujo de Wikipedia (23-11-2025).
 
 ## Alternativas descartadas
 
