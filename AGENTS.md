@@ -8,8 +8,8 @@ Lee el [README](README.md): dice dónde está cada cosa.
   dije» son de Juanjo, copiados de sus mensajes de Telegram. El agente no pone frases suyas
   en esa columna ni explica por su cuenta sus marcas rojas: si falta su comentario, la fila
   lleva solo la nota.
-- No se publica una imagen con derechos reservados (la de la prueba 3 llevaba marca de
-  agua de una licencia de Google): la fila se queda con una nota en su lugar.
+- Solo entran dibujos hechos por un modelo de IA: una imagen sacada de internet o de un
+  banco de imágenes no es una prueba y no se publica.
 - El repositorio es público: sin nombres de otras personas de los grupos.
 - De momento solo en castellano; se traduce a catalán, gallego, euskera e inglés cuando
   esté cerrada (ADR 1).

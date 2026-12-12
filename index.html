@@ -84,8 +84,6 @@
   .miniatura { display: block; padding: 0; border: 1px solid var(--raya); border-radius: 8px; background: #fff; cursor: zoom-in;
     width: 100%; aspect-ratio: 4 / 3; overflow: hidden; }
   .miniatura img { width: 100%; height: 100%; object-fit: contain; display: block; }
-  .sin-imagen { aspect-ratio: 4 / 3; border: 1px dashed var(--raya); border-radius: 8px; display: grid; place-items: center;
-    padding: 14px; text-align: center; font-size: 14px; color: var(--suave); }
   blockquote { margin: 0; font-size: 16px; }
   blockquote p { margin: 0; }
   blockquote p::before { content: "«"; } blockquote p::after { content: "»"; }
@@ -165,7 +163,7 @@
   <footer>
     <span>© 2026 Juan José de Haro</span>
     <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">Textos, CC BY-SA 4.0</a>
-    <a href="https://github.com/jjdeharo/prueba-celula/releases/tag/v1.0.1" target="_blank" rel="noopener">Versión 1.0.1</a>
+    <a href="https://github.com/jjdeharo/prueba-celula/releases/tag/v1.0.2" target="_blank" rel="noopener">Versión 1.0.2</a>
     <a href="privacidad.html">Privacidad</a>
     <a href="https://jjdeharo.github.io/miae/es/?nivel=4" target="_blank" rel="noopener">Elaborado con IA, nivel 4 del MIAE: el autor ha dirigido, revisado y corregido el contenido</a>
   </footer>
@@ -187,10 +185,7 @@ const PRUEBAS = [
     n: "Los nombres de los orgánulos son inventados.", u: "https://t.me/ChatGPTedu/24639" },
   { f: "2025-03-25", m: "ChatGPT · GPT-4o", d: "El generador de imágenes estrenado ese día", ok: false, img: "2025-03-25-gpt-4o",
     t: "Desde servidor USA. Un desastre la célula. Aunque me encanta la naranja que le ha puesto", u: "https://t.me/ChatGPTedu/25330" },
-  { f: "2025-08-07", m: "Gemini · Aprendizaje guiado", d: "Imagen dentro de una explicación", ok: true, img: null,
-    t: "Pues la verdad es que a primera vista está todo bien",
-    n: "Llevaba una marca de agua de licencia de Google: parece una imagen de banco, no un dibujo hecho por la IA. Por eso no se reproduce aquí.", u: "https://t.me/ChatGPTedu/35181" },
-  { f: "2025-08-07", m: "Gemini", d: "Chat normal, el mismo día", ok: false, img: "2025-08-07-gemini-chat",
+  { f: "2025-08-07", m: "Gemini", d: "Chat normal", ok: false, img: "2025-08-07-gemini-chat",
     t: "Sin embargo si me salgo al chat normal el resultado es igual de malo que siempre", u: "https://t.me/ChatGPTedu/35190" },
   { f: "2025-11-19", m: "Gemini 3 Pro", ok: false, img: "2025-11-19-gemini-3-pro",
     t: "La célula según Gemini 3 Pro", u: "https://t.me/ChatGPTedu/42348" },
@@ -244,8 +239,8 @@ PRUEBAS.forEach((p, i) => {
     <div class="c-fecha fecha">${fechaCorta(p.f)}<span class="n">Prueba ${n}</span></div>
     <div class="c-modelo"><div class="modelo">${esc(p.m)}${p.d ? `<small>${esc(p.d)}</small>` : ""}</div>
       <span class="veredicto">${p.ok ? ICONO_BIEN : ICONO_MAL}${texto}</span></div>
-    <div class="c-img">${p.img ? `<button class="miniatura" type="button" data-grande="img/${p.img}.jpg" data-pie="${esc(p.m)} · ${fechaLarga(p.f)} · ${texto}" aria-label="Ampliar el dibujo de ${esc(p.m)}">
-      <img src="img/min-${p.img}.jpg" alt="Célula animal dibujada por ${esc(p.m)} (${texto.toLowerCase()})" loading="lazy"></button>` : `<div class="sin-imagen">Imagen con derechos reservados: no se reproduce</div>`}</div>
+    <div class="c-img"><button class="miniatura" type="button" data-grande="img/${p.img}.jpg" data-pie="${esc(p.m)} · ${fechaLarga(p.f)} · ${texto}" aria-label="Ampliar el dibujo de ${esc(p.m)}">
+      <img src="img/min-${p.img}.jpg" alt="Célula animal dibujada por ${esc(p.m)} (${texto.toLowerCase()})" loading="lazy"></button></div>
     <div class="c-texto">${p.t ? `<blockquote><p>${esc(p.t)}</p></blockquote>` : ""}
       ${p.n ? `<p class="nota">${esc(p.n)}</p>` : ""}
       ${p.u ? `<a class="enlace" href="${p.u}" target="_blank" rel="noopener">Ver el mensaje en Telegram</a>` : ""}</div>`;

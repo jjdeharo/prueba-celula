@@ -21,7 +21,8 @@ no una aplicación, y todavía faltaban sus comentarios en las dos pruebas del 1
   Juanjo pidió que se viese bien qué dibujos están bien hechos y cuáles no.
 - Las imágenes se amplían en un visor que crece desde la miniatura, con flechas para
   pasar de una a otra. Lo pidió Juanjo.
-- La imagen de la prueba 3 no se publica: llevaba una marca de agua de licencia de Google.
+- Solo entran dibujos hechos por un modelo. La imagen del Aprendizaje guiado de Gemini
+  (07-08-2025) se quitó: Juanjo confirmó que era una imagen de internet.
 
 ## Alternativas descartadas
 

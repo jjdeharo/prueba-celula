@@ -29,7 +29,6 @@ El porqué de cada decisión está en [docs/adr](docs/adr/).
 
 © 2026 [Juan José de Haro](https://bilateria.org). Código, AGPL v3 ([LICENSE](LICENSE));
 textos, CC BY-SA 4.0 ([LICENSE-CONTENIDOS](LICENSE-CONTENIDOS)). Las imágenes son los
-resultados de cada modelo, reproducidos para comentarlos; la de la prueba 3 no se
-reproduce porque tiene derechos reservados.
+resultados de cada modelo, reproducidos para comentarlos.
 
 Hecho con IA, en el [nivel 4 del MIAE](https://jjdeharo.github.io/miae/?nivel=4), con Claude.
