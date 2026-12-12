@@ -1,0 +1,35 @@
+# La prueba de la célula
+
+Cada vez que sale un modelo de IA nuevo que dibuja, Juan José de Haro le pide lo mismo:
+una célula animal con sus orgánulos rotulados. Esta página reúne los resultados que ha
+ido compartiendo de 2025 a 2026 en los grupos de Telegram ChatGPT-IA-edu y EduMedia-IAG,
+con lo que dijo de cada uno y si el dibujo salió bien o con errores.
+
+**Abrir la página:** https://jjdeharo.github.io/prueba-celula/
+
+No guarda nada, no pide datos y no se comunica con ningún otro servidor
+([privacidad](https://jjdeharo.github.io/prueba-celula/privacidad.html)).
+
+## Cambiar algo
+
+Todo está en `index.html`: las pruebas son la lista `PRUEBAS` del script, una entrada
+por dibujo (fecha, modelo, si está bien, imagen, lo que se dijo, una nota y el enlace al
+mensaje). Las cifras y la línea de puntos se calculan solas.
+
+Cada imagen va en `img/` dos veces: `NOMBRE.jpg`, la grande, y `min-NOMBRE.jpg`, la
+miniatura de 480 px (`convert NOMBRE.jpg -resize 480x480 -quality 80 min-NOMBRE.jpg`).
+
+Las pruebas (`npm install`, `npx playwright install chromium firefox` y `npm test`)
+comprueban que la página carga sin errores en Chromium y Firefox, que todas las imágenes
+existen, que el visor se abre y pasa de una a otra, y la accesibilidad con axe.
+
+El porqué de cada decisión está en [docs/adr](docs/adr/).
+
+## Licencias
+
+© 2026 [Juan José de Haro](https://bilateria.org). Código, AGPL v3 ([LICENSE](LICENSE));
+textos, CC BY-SA 4.0 ([LICENSE-CONTENIDOS](LICENSE-CONTENIDOS)). Las imágenes son los
+resultados de cada modelo, reproducidos para comentarlos; la de la prueba 3 no se
+reproduce porque tiene derechos reservados.
+
+Hecho con IA, en el [nivel 4 del MIAE](https://jjdeharo.github.io/miae/?nivel=4), con Claude.

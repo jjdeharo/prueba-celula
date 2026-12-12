@@ -1,0 +1,10 @@
+{
+  "name": "prueba-celula",
+  "version": "1.0.0",
+  "private": true,
+  "description": "La prueba de la célula: dibujos de una célula animal hechos por modelos de IA",
+  "license": "AGPL-3.0-or-later",
+  "type": "module",
+  "scripts": { "test": "node pruebas/pruebas.mjs" },
+  "devDependencies": { "axe-core": "^4.14.1", "playwright": "^1.65.1" }
+}

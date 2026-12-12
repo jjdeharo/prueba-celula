@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later (código) · CC-BY-SA-4.0 (textos) -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La prueba de la célula</title>
+<meta name="description" content="Dibujos de una célula animal pedidos a los modelos de IA de 2025 a 2026: cuáles salieron bien y cuáles con errores.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="La prueba de la célula">
+<meta property="og:description" content="Dibujos de una célula animal pedidos a los modelos de IA de 2025 a 2026: cuáles salieron bien y cuáles con errores.">
+<meta property="og:url" content="https://jjdeharo.github.io/prueba-celula/">
+<meta property="og:image" content="https://jjdeharo.github.io/prueba-celula/img/vista-previa.jpg">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://jjdeharo.github.io/prueba-celula/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cellipse cx='32' cy='32' rx='29' ry='25' fill='%23e8f3ee' stroke='%23178a6a' stroke-width='4'/%3E%3Ccircle cx='27' cy='30' r='11' fill='%238e6bc8'/%3E%3Ccircle cx='27' cy='30' r='4' fill='%234b2a86'/%3E%3Cellipse cx='46' cy='38' rx='7' ry='4' fill='%23e3743a'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --fondo: #f3f1ec; --papel: #fffdf9; --tinta: #1d2430; --suave: #5b6472; --raya: #dcd8cf;
+    --bien: #177a4f; --bien-fondo: #e3f4ea; --mal: #c23b2e; --mal-fondo: #fbe6e2;
+    --acento: #2c4a7c; --sombra: 0 1px 3px rgba(0,0,0,.08), 0 4px 14px rgba(0,0,0,.05);
+    color-scheme: light;
+  }
+  :root[data-tema="oscuro"] {
+    --fondo: #14181f; --papel: #1d232c; --tinta: #e9ecf1; --suave: #a3acb9; --raya: #333b47;
+    --bien: #4cc98e; --bien-fondo: #17352a; --mal: #ff7a6b; --mal-fondo: #3d1e1b;
+    --acento: #9db8e8; --sombra: 0 1px 3px rgba(0,0,0,.4);
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--fondo); color: var(--tinta);
+    font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+    transition: background .3s, color .3s; }
+  a { color: var(--acento); }
+  .envoltura { max-width: 1180px; margin: 0 auto; padding: 0 20px 40px; }
+
+  header { padding: 28px 0 8px; display: flex; gap: 16px; align-items: flex-start; justify-content: space-between; }
+  h1 { margin: 0; font-size: clamp(30px, 5vw, 46px); line-height: 1.05; letter-spacing: -.01em; }
+  .entradilla { margin: 10px 0 0; color: var(--suave); max-width: 62ch; }
+  #tema { flex: none; width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--raya);
+    background: var(--papel); color: var(--tinta); cursor: pointer; display: grid; place-items: center; }
+  #tema svg { width: 20px; height: 20px; }
+
+  /* Resumen: la línea del tiempo */
+  .resumen { background: var(--papel); border-radius: 14px; box-shadow: var(--sombra); padding: 18px 20px 14px; margin: 20px 0 26px; }
+  .cifras { display: flex; flex-wrap: wrap; gap: 10px 28px; align-items: baseline; margin-bottom: 14px; }
+  .cifra { display: flex; align-items: baseline; gap: 8px; }
+  .cifra b { font-size: 34px; line-height: 1; }
+  .cifra.bien b { color: var(--bien); } .cifra.mal b { color: var(--mal); }
+  .linea { display: flex; flex-wrap: wrap; gap: 6px; position: relative; }
+  .punto { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; text-decoration: none;
+    color: #fff; font-weight: 700; font-size: 15px; transition: transform .2s; }
+  .punto:hover, .punto:focus-visible { transform: scale(1.15); }
+  .punto.bien { background: var(--bien); } .punto.mal { background: var(--mal); }
+  :root[data-tema="oscuro"] .punto { color: #10151b; }
+  .anos { display: flex; justify-content: space-between; color: var(--suave); font-size: 14px; margin-top: 6px; }
+  .leyenda { display: flex; gap: 18px; flex-wrap: wrap; font-size: 14px; color: var(--suave); margin-top: 10px; }
+  .leyenda span::before { content: ""; display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+  .leyenda .l-bien::before { background: var(--bien); } .leyenda .l-mal::before { background: var(--mal); }
+
+  /* Tabla */
+  .tabla { display: grid; gap: 12px; }
+  .cabecera, .fila { display: grid; grid-template-columns: 118px 200px 260px 1fr; gap: 0 20px; align-items: start; }
+  .cabecera { padding: 0 18px 0 24px; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--suave); }
+  .fila { background: var(--papel); border-radius: 12px; box-shadow: var(--sombra); padding: 16px 18px 16px 24px;
+    position: relative; overflow: hidden; scroll-margin-top: 20px; }
+  .fila::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 8px; }
+  .fila.bien::before { background: var(--bien); } .fila.mal::before { background: var(--mal); }
+  .fila.bien { background: linear-gradient(90deg, var(--bien-fondo), var(--papel) 45%); }
+  .fila.mal { background: linear-gradient(90deg, var(--mal-fondo), var(--papel) 45%); }
+  .fila:target { outline: 3px solid var(--acento); outline-offset: 2px; }
+  .fecha { font-variant-numeric: tabular-nums; color: var(--suave); }
+  .fecha .dm, .fecha .a { display: block; white-space: nowrap; }
+  .fecha .n { display: block; font-size: 13px; }
+  .modelo { font-weight: 700; font-size: 18px; line-height: 1.25; }
+  .modelo small { display: block; font-weight: 400; font-size: 14px; color: var(--suave); margin-top: 3px; }
+  .veredicto { display: inline-flex; align-items: center; gap: 7px; margin-top: 10px; padding: 4px 11px 4px 8px; border-radius: 999px;
+    font-weight: 700; font-size: 15px; color: #fff; }
+  .veredicto svg { width: 18px; height: 18px; }
+  .bien .veredicto { background: var(--bien); } .mal .veredicto { background: var(--mal); }
+  :root[data-tema="oscuro"] .veredicto { color: #10151b; }
+  .miniatura { display: block; padding: 0; border: 1px solid var(--raya); border-radius: 8px; background: #fff; cursor: zoom-in;
+    width: 100%; aspect-ratio: 4 / 3; overflow: hidden; }
+  .miniatura img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .sin-imagen { aspect-ratio: 4 / 3; border: 1px dashed var(--raya); border-radius: 8px; display: grid; place-items: center;
+    padding: 14px; text-align: center; font-size: 14px; color: var(--suave); }
+  blockquote { margin: 0; font-size: 16px; }
+  blockquote p { margin: 0; }
+  blockquote p::before { content: "«"; } blockquote p::after { content: "»"; }
+  .nota { margin: 8px 0 0; font-size: 14px; color: var(--suave); }
+  .enlace { display: inline-block; margin-top: 8px; font-size: 14px; }
+
+  .aviso { margin: 26px 0 0; color: var(--suave); font-size: 15px; }
+  footer { margin-top: 18px; color: var(--suave); font-size: 14px; border-top: 1px solid var(--raya); padding-top: 14px;
+    display: flex; flex-wrap: wrap; gap: 6px 18px; }
+  footer a { color: var(--suave); }
+
+  /* Ampliación */
+  #visor { position: fixed; inset: 0; z-index: 10; display: none; }
+  #visor.abierto { display: block; }
+  #visor .velo { position: absolute; inset: 0; background: rgba(10,12,16,.88); opacity: 0; transition: opacity .3s; }
+  #visor.visible .velo { opacity: 1; }
+  #visor img { position: absolute; background: #fff; border-radius: 6px; transition: all .35s cubic-bezier(.2,.7,.2,1); }
+  #visor .cerrar { position: absolute; top: 12px; right: 14px; width: 44px; height: 44px; border-radius: 50%; border: 0;
+    background: rgba(20,24,31,.72); color: #fff; font-size: 28px; box-shadow: 0 0 0 1px rgba(255,255,255,.25); line-height: 1; cursor: pointer; opacity: 0; transition: opacity .3s; }
+  #visor.visible .cerrar { opacity: 1; }
+  #visor .flecha { position: absolute; top: 50%; transform: translateY(-50%); width: 48px; height: 64px; border: 0; border-radius: 10px;
+    background: rgba(20,24,31,.72); color: #fff; font-size: 40px; box-shadow: 0 0 0 1px rgba(255,255,255,.25); line-height: 1; cursor: pointer; opacity: 0; transition: opacity .3s, background .2s; }
+  #visor .flecha:hover { background: rgba(20,24,31,.9); }
+  #visor .ant { left: 10px; } #visor .sig { right: 10px; }
+  #visor.visible .flecha { opacity: 1; }
+  #visor img.cambio { opacity: 0; }
+  #visor .pie { position: absolute; left: 0; right: 0; bottom: 10px; pointer-events: none; text-align: center; color: #e8e8e8; font-size: 15px; opacity: 0; transition: opacity .3s; padding: 0 60px; }
+  #visor.visible .pie { opacity: 1; }
+
+  @media (max-width: 900px) {
+    .cabecera { display: none; }
+    .fila { grid-template-columns: 1fr 1fr; gap: 12px 16px; padding: 14px 14px 14px 20px; }
+    .fila .c-fecha { grid-column: 1 / -1; display: flex; gap: 10px; align-items: baseline; }
+    .fila .c-fecha .n, .fila .c-fecha .dm, .fila .c-fecha .a { display: inline; }
+    .fila .c-texto { grid-column: 1 / -1; }
+    .fila.bien, .fila.mal { background: var(--papel); }
+    .fila.bien { box-shadow: var(--sombra), inset 0 0 0 2px var(--bien-fondo); }
+    .fila.mal { box-shadow: var(--sombra), inset 0 0 0 2px var(--mal-fondo); }
+  }
+  @media (max-width: 520px) {
+    body { font-size: 16px; }
+    .envoltura { padding: 0 12px 30px; }
+    .fila { grid-template-columns: 1fr; }
+    .modelo { font-size: 17px; }
+    .punto { width: 28px; height: 28px; font-size: 13px; }
+  }
+  @media print {
+    :root, :root[data-tema="oscuro"] { --fondo: #fff; --papel: #fff; --tinta: #000; --suave: #444; color-scheme: light; }
+    #tema, .enlace { display: none; }
+    .fila { break-inside: avoid; box-shadow: none; border: 1px solid #ccc; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+<div class="envoltura">
+  <header>
+    <div>
+      <h1>La prueba de la célula</h1>
+      <p class="entradilla">Cada vez que sale un modelo de IA nuevo que dibuja, le pido lo mismo: una célula animal con sus orgánulos rotulados. Es un dibujo clásico de cualquier libro de texto, y por eso cualquier docente de ciencias ve enseguida si está bien. Estos son los resultados que he ido compartiendo en los grupos ChatGPT-IA-edu y EduMedia-IAG.</p>
+    </div>
+    <button id="tema" type="button" aria-label="Cambiar entre tema claro y oscuro" title="Tema claro u oscuro"></button>
+  </header>
+
+  <section class="resumen" aria-label="Resumen">
+    <div class="cifras" id="cifras"></div>
+    <div class="linea" id="linea"></div>
+    <div class="anos"><span>marzo de 2025</span><span>diciembre de 2026</span></div>
+    <div class="leyenda"><span class="l-bien">Correcta</span><span class="l-mal">Con errores</span></div>
+  </section>
+
+  <div class="tabla" id="tabla">
+    <div class="cabecera" aria-hidden="true"><span>Fecha</span><span>Modelo y resultado</span><span>Dibujo</span><span>Lo que dije</span></div>
+  </div>
+
+  <p class="aviso">Las imágenes son las que publiqué en Telegram, tal como las generó cada modelo; las marcas rojas son correcciones mías. Pulsa un dibujo para verlo grande y usa las flechas para pasar de uno a otro.</p>
+  <footer>
+    <span>© 2026 Juan José de Haro</span>
+    <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">Textos, CC BY-SA 4.0</a>
+    <a href="https://github.com/jjdeharo/prueba-celula/releases/tag/v1.0.0" target="_blank" rel="noopener">Versión 1.0.0</a>
+    <a href="privacidad.html">Privacidad</a>
+    <a href="https://jjdeharo.github.io/miae/es/?nivel=4" target="_blank" rel="noopener">Elaborado con IA, nivel 4 del MIAE: el autor ha dirigido, revisado y corregido el contenido</a>
+  </footer>
+</div>
+
+<div id="visor" role="dialog" aria-modal="true" aria-label="Dibujo ampliado">
+  <div class="velo"></div>
+  <img alt="">
+  <button class="cerrar" type="button" aria-label="Cerrar">×</button>
+  <button class="flecha ant" type="button" aria-label="Dibujo anterior">‹</button>
+  <button class="flecha sig" type="button" aria-label="Dibujo siguiente">›</button>
+  <div class="pie"></div>
+</div>
+
+<script>
+const PRUEBAS = [
+  { f: "2025-03-18", m: "Gemini 2.0 Flash", d: "Generación de imágenes experimental", ok: false, img: "2025-03-18-gemini-2-flash",
+    t: "El dibujo de una célula animal con sus orgánulos... nos vamos acercando, pero todavía tiene mucho que mejorar",
+    n: "Los nombres de los orgánulos son inventados.", u: "https://t.me/ChatGPTedu/24639" },
+  { f: "2025-03-25", m: "ChatGPT · GPT-4o", d: "El generador de imágenes estrenado ese día", ok: false, img: "2025-03-25-gpt-4o",
+    t: "Desde servidor USA. Un desastre la célula. Aunque me encanta la naranja que le ha puesto", u: "https://t.me/ChatGPTedu/25330" },
+  { f: "2025-08-07", m: "Gemini · Aprendizaje guiado", d: "Imagen dentro de una explicación", ok: true, img: null,
+    t: "Pues la verdad es que a primera vista está todo bien",
+    n: "Llevaba una marca de agua de licencia de Google: parece una imagen de banco, no un dibujo hecho por la IA. Por eso no se reproduce aquí.", u: "https://t.me/ChatGPTedu/35181" },
+  { f: "2025-08-07", m: "Gemini", d: "Chat normal, el mismo día", ok: false, img: "2025-08-07-gemini-chat",
+    t: "Sin embargo si me salgo al chat normal el resultado es igual de malo que siempre", u: "https://t.me/ChatGPTedu/35190" },
+  { f: "2025-11-19", m: "Gemini 3 Pro", ok: false, img: "2025-11-19-gemini-3-pro",
+    t: "La célula según Gemini 3 Pro", u: "https://t.me/ChatGPTedu/42348" },
+  { f: "2025-11-20", m: "Nano Banana Pro", d: "Pidiéndola desde cero", ok: false, img: "2025-11-20-nano-banana-pro",
+    t: "Sigue sin pasar la prueba de la célula, mejora, pero sigue siendo inaceptable a nivel escolar. La imagen de la célula tiene al menos 5 errores", u: "https://t.me/ChatGPTedu/42410" },
+  { f: "2025-11-23", m: "Nano Banana Pro", d: "Copiando un modelo de Wikipedia", ok: true, img: "2025-11-23-nano-banana-pro-modelo",
+    t: "Esta célula está perfectamente etiquetada y no contiene errores, se le proporcionó la imagen de una célula de Wikipedia",
+    n: "Correcta solo porque se le dio el dibujo hecho.", u: "https://t.me/ChatGPTedu/42597" },
+  { f: "2025-12-17", m: "ChatGPT", d: "Nuevo generador de imágenes, también con el modelo de Wikipedia", ok: false, img: "2025-12-17-chatgpt-images",
+    t: "Ni siquiera es capaz de seguir un modelo ya creado y estropea los orgánulos correctamente etiquetados", u: "https://t.me/ChatGPTedu/43630" },
+  { f: "2026-02-28", m: "Nano Banana 2", ok: false, img: "2026-02-28-nano-banana-2",
+    t: "Tampoco pasa la prueba de la célula. Muchas etiquetas están mal puestas", u: "https://t.me/ChatGPTedu/46401" },
+  { f: "2026-04-21", m: "OpenAI Image 2", ok: false, img: "2026-04-21-image-2",
+    t: "Aunque hay mejoras evidentes, sigue sin etiquetar bien una célula", u: "https://t.me/ChatGPTedu/48180" },
+  { f: "2026-05-13", m: "Flipbook", d: "Navegador visual que genera cada página en el momento", ok: false, img: "2026-05-13-flipbook",
+    t: "Muy interesante, pero cuidado con las imprecisiones. Sigo esperando el día de pedir una célula y que la hagan a la primera", u: "https://t.me/ChatGPTedu/48686" },
+  { f: "2026-07-10", m: "ChatGPT · GPT-5.6", ok: true, img: "2026-07-10-chatgpt-5-6",
+    t: "Sorprendentemente tanto con ChatGPT 5.6 como con 5.5 el resultado ha sido correcto", u: "https://t.me/ChatGPTedu/50201" },
+  { f: "2026-07-10", m: "ChatGPT · GPT-5.5", ok: true, img: "2026-07-10-chatgpt-5-5",
+    t: "Es posible que hayan actualizado el motor de imágenes de forma que empieza a dar resultados creíbles, sin alucinaciones", u: "https://t.me/ChatGPTedu/50202" },
+  { f: "2026-07-10", m: "Copilot · GPT-5.6", d: "Pensamiento extendido", ok: false, img: "2026-07-10-copilot-5-6",
+    t: "Tienen los fallos típicos que tienen las IA", n: "Prueba de otra persona del grupo; las correcciones en rojo son mías.", u: "https://t.me/EduMediaIAG/11049" },
+  { f: "2026-07-10", m: "GPT-5.5", d: "Pensamiento extendido", ok: false, img: "2026-07-10-gpt-5-5-pensamiento",
+    t: "Tienen los fallos típicos que tienen las IA", n: "Prueba de otra persona del grupo; las correcciones en rojo son mías.", u: "https://t.me/EduMediaIAG/11051" },
+  { f: "2026-09-10", m: "ChatGPT", d: "Tras la mejora de imágenes del 8 de septiembre", ok: false, img: "2026-09-10-chatgpt-a",
+    t: "Pues parece que ha empeorado, he hecho dos y las dos contienen errores. En uno los centriolos están mal dibujados (deben formar un ángulo de 90º entre ellos)", u: "https://t.me/EduMediaIAG/11373" },
+  { f: "2026-09-10", m: "ChatGPT", d: "Segundo intento", ok: false, img: "2026-09-10-chatgpt-b",
+    t: "Y en el otro se inventa un orgánulo. Lo que sí es cierto es que con una revisión los dibujos que hace están prácticamente listos para su uso", u: "https://t.me/EduMediaIAG/11374" },
+  { f: "2026-11-15", m: "FigureLabs", d: "Pedida para Bachillerato", ok: false, img: "2026-11-15-figurelabs",
+    t: "El dibujo está bastante bien, pero hay que ir con cuidado, ya que contiene errores. Además, es demasiado simple para bachillerato, que fue el nivel que pedí, y faltan orgánulos como los centriolos", u: "https://t.me/ChatGPTedu/54397" },
+  { f: "2026-12-12", m: "ChatGPT · GPT-6.3-Astra", d: "El último modelo de OpenAI", ok: true, img: "2026-12-12-chatgpt-astra",
+    t: "", n: "Prueba del 12 de diciembre de 2026, todavía sin publicar en los grupos." },
+  { f: "2026-12-12", m: "Gemini 4 Neon", d: "Elegido en la app de Gemini", ok: false, img: "2026-12-12-gemini-4-neon",
+    t: "", n: "Prueba del 12 de diciembre de 2026, todavía sin publicar en los grupos. Las marcas rojas son mías." }
+];
+
+const MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+const fechaLarga = f => { const [a, m, d] = f.split("-").map(Number); return `${d} de ${MESES[m - 1]} de ${a}`; };
+const fechaCorta = f => { const [a, m, d] = f.split("-").map(Number); return `<span class="dm">${d} de ${MESES[m - 1]}</span> <span class="a">${a}</span>`; };
+const ICONO_BIEN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const ICONO_MAL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+const tabla = document.getElementById("tabla"), linea = document.getElementById("linea");
+PRUEBAS.forEach((p, i) => {
+  const n = i + 1, clase = p.ok ? "bien" : "mal", texto = p.ok ? "Correcta" : "Con errores";
+  const fila = document.createElement("article");
+  fila.className = "fila " + clase;
+  fila.id = "prueba-" + n;
+  fila.innerHTML = `
+    <div class="c-fecha fecha">${fechaCorta(p.f)}<span class="n">Prueba ${n}</span></div>
+    <div class="c-modelo"><div class="modelo">${esc(p.m)}${p.d ? `<small>${esc(p.d)}</small>` : ""}</div>
+      <span class="veredicto">${p.ok ? ICONO_BIEN : ICONO_MAL}${texto}</span></div>
+    <div class="c-img">${p.img ? `<button class="miniatura" type="button" data-grande="img/${p.img}.jpg" data-pie="${esc(p.m)} · ${fechaLarga(p.f)} · ${texto}" aria-label="Ampliar el dibujo de ${esc(p.m)}">
+      <img src="img/min-${p.img}.jpg" alt="Célula animal dibujada por ${esc(p.m)} (${texto.toLowerCase()})" loading="lazy"></button>` : `<div class="sin-imagen">Imagen con derechos reservados: no se reproduce</div>`}</div>
+    <div class="c-texto">${p.t ? `<blockquote><p>${esc(p.t)}</p></blockquote>` : ""}
+      ${p.n ? `<p class="nota">${esc(p.n)}</p>` : ""}
+      ${p.u ? `<a class="enlace" href="${p.u}" target="_blank" rel="noopener">Ver el mensaje en Telegram</a>` : ""}</div>`;
+  tabla.appendChild(fila);
+  const punto = document.createElement("a");
+  punto.className = "punto " + clase; punto.href = "#prueba-" + n; punto.textContent = n;
+  punto.title = `${n}. ${p.m} · ${fechaLarga(p.f)} · ${texto}`;
+  linea.appendChild(punto);
+});
+const bien = PRUEBAS.filter(p => p.ok).length, mal = PRUEBAS.length - bien;
+document.getElementById("cifras").innerHTML =
+  `<span class="cifra"><b>${PRUEBAS.length}</b> dibujos</span>
+   <span class="cifra mal"><b>${mal}</b> con errores</span>
+   <span class="cifra bien"><b>${bien}</b> correctos</span>`;
+
+/* Ampliación: crece desde la miniatura */
+const visor = document.getElementById("visor"), vImg = visor.querySelector("img"), vPie = visor.querySelector(".pie");
+let origen = null;
+function rectDe(el) { const r = el.getBoundingClientRect(); return { left: r.left, top: r.top, width: r.width, height: r.height }; }
+function poner(r) { Object.assign(vImg.style, { left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px" }); }
+function abrir(boton) {
+  origen = boton;
+  const mini = boton.querySelector("img");
+  vImg.src = mini.src; vImg.alt = mini.alt; vPie.textContent = boton.dataset.pie;
+  vImg.style.transition = "none"; vImg.style.objectFit = "contain";
+  poner(rectDe(mini));
+  visor.classList.add("abierto");
+  const grande = new Image();
+  grande.onload = () => { vImg.src = grande.src; };
+  grande.src = boton.dataset.grande;
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    vImg.style.transition = "";
+    visor.classList.add("visible");
+    const ar = (mini.naturalWidth || 4) / (mini.naturalHeight || 3);
+    const maxW = innerWidth - 24, maxH = innerHeight - 90;
+    let w = maxW, h = w / ar; if (h > maxH) { h = maxH; w = h * ar; }
+    poner({ left: (innerWidth - w) / 2, top: (innerHeight - 40 - h) / 2 + 6, width: w, height: h });
+  }));
+  visor.querySelector(".cerrar").focus({ preventScroll: true });
+}
+function pasar(paso) {
+  const botones = [...document.querySelectorAll(".miniatura")];
+  const i = (botones.indexOf(origen) + paso + botones.length) % botones.length;
+  origen = botones[i];
+  const mini = origen.querySelector("img");
+  vImg.classList.add("cambio");
+  setTimeout(() => {
+    vPie.textContent = origen.dataset.pie; vImg.alt = mini.alt;
+    const grande = new Image();
+    grande.onload = () => {
+      vImg.src = grande.src;
+      const ar = grande.naturalWidth / grande.naturalHeight, maxW = innerWidth - 24, maxH = innerHeight - 90;
+      let w = maxW, h = w / ar; if (h > maxH) { h = maxH; w = h * ar; }
+      poner({ left: (innerWidth - w) / 2, top: (innerHeight - 40 - h) / 2 + 6, width: w, height: h });
+      vImg.classList.remove("cambio");
+    };
+    grande.src = origen.dataset.grande;
+  }, 180);
+}
+function cerrar() {
+  if (!visor.classList.contains("abierto")) return;
+  visor.classList.remove("visible");
+  if (origen) poner(rectDe(origen.querySelector("img")));
+  setTimeout(() => { visor.classList.remove("abierto"); if (origen) origen.focus({ preventScroll: true }); }, 350);
+}
+tabla.addEventListener("click", e => { const b = e.target.closest(".miniatura"); if (b) abrir(b); });
+visor.addEventListener("click", e => {
+  if (e.target.closest(".ant")) return pasar(-1);
+  if (e.target.closest(".sig")) return pasar(1);
+  if (e.target !== vImg) cerrar();
+});
+addEventListener("keydown", e => {
+  if (!visor.classList.contains("abierto")) return;
+  if (e.key === "Escape") cerrar();
+  else if (e.key === "ArrowLeft") pasar(-1);
+  else if (e.key === "ArrowRight") pasar(1);
+});
+let toqueX = null;
+visor.addEventListener("touchstart", e => { toqueX = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+visor.addEventListener("touchend", e => {
+  if (toqueX === null) return;
+  const dx = e.changedTouches[0].clientX - toqueX; toqueX = null;
+  if (Math.abs(dx) > 50) pasar(dx < 0 ? 1 : -1);
+});
+
+/* Tema: el del sistema al abrir; el elegido a mano dura hasta que el sistema cambie el suyo */
+const raiz = document.documentElement, botonTema = document.getElementById("tema"), consulta = matchMedia("(prefers-color-scheme: dark)");
+const SOL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>';
+const LUNA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
+function aplicarTema(t) { raiz.dataset.tema = t; botonTema.innerHTML = t === "oscuro" ? SOL : LUNA; }
+aplicarTema(consulta.matches ? "oscuro" : "claro");
+consulta.addEventListener("change", e => aplicarTema(e.matches ? "oscuro" : "claro"));
+botonTema.addEventListener("click", () => aplicarTema(raiz.dataset.tema === "oscuro" ? "claro" : "oscuro"));
+</script>
+</body>
+</html>
