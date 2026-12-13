@@ -31,8 +31,26 @@ for (const [nombre, motor] of [["chromium", chromium], ["firefox", firefox]]) {
     const filas = await page.locator(".fila").count();
     const puntos = await page.locator(".punto").count();
     if (filas < 1 || filas !== puntos) mal(`${tema}: ${filas} filas y ${puntos} puntos`);
+    const porques = await page.locator(".fila .porque").evaluateAll((els) => els.filter((e) => e.textContent.trim()).length);
+    if (porques !== filas) mal(`${tema}: ${porques} descripciones «Por qué» y ${filas} filas`);
     const total = Number(await page.locator(".cifra b").first().textContent());
     if (total !== filas) mal(`${tema}: la cifra dice ${total} y hay ${filas} filas`);
+
+    // El enlace a Cronografía lleva todas las pruebas, con su imagen en la web publicada.
+    await page.waitForSelector("#cronografia:not([hidden])", { timeout: 5000 }).catch(() => {});
+    const linea = await page.evaluate(async () => {
+      const a = document.getElementById("cronografia");
+      if (a.hidden || !a.href.startsWith("https://cronografia.github.io/ver/#d=")) return null;
+      const b = a.href.split("#d=")[1].replace(/-/g, "+").replace(/_/g, "/");
+      const bytes = Uint8Array.from(atob(b + "===".slice((b.length + 3) % 4)), (c) => c.charCodeAt(0));
+      const flujo = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+      return JSON.parse(await new Response(flujo).text());
+    });
+    if (!linea) mal(`${tema}: falta el enlace a Cronografía`);
+    else {
+      if (linea.hechos.length !== filas) mal(`${tema}: Cronografía lleva ${linea.hechos.length} hechos y hay ${filas} filas`);
+      if (!linea.hechos.every((h) => h.imagen.src.startsWith("https://jjdeharo.github.io/prueba-celula/img/"))) mal(`${tema}: alguna imagen de Cronografía no apunta a la web`);
+    }
 
     // El visor se abre, pasa a la siguiente y se cierra con Escape.
     await page.locator(".miniatura").first().click();

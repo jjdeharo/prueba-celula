@@ -4,12 +4,13 @@ Lee el [README](README.md): dice dónde está cada cosa.
 
 - Una sola página estática (`index.html`) sin dependencias ni compilación. Las pruebas son
   la lista `PRUEBAS` del script.
-- El veredicto de cada dibujo («Correcta» o «Con errores») y lo que se cita en «Lo que
-  dije» son de Juanjo, copiados de sus mensajes de Telegram. El agente no pone frases suyas
-  en esa columna ni explica por su cuenta sus marcas rojas: si falta su comentario, la fila
-  lleva solo la nota.
-- Solo entran dibujos hechos por un modelo de IA: una imagen sacada de internet o de un
-  banco de imágenes no es una prueba y no se publica.
+- El veredicto de cada dibujo («Correcta» o «Con errores») es de Juanjo. La columna «Por
+  qué» (campo `p`) describe en una o dos frases qué está bien o mal; la cita literal queda
+  en Telegram, por el enlace. El agente puede proponer errores que Juanjo no marcó, pero
+  cada descripción nueva o cambiada la aprueba él antes de publicarla (ADR 3).
+- Solo entran dibujos hechos por un modelo de IA directamente a partir de una petición:
+  ni una imagen sacada de internet o de un banco de imágenes, ni un dibujo hecho copiando
+  o retocando un ejemplo.
 - El repositorio es público: sin nombres de otras personas de los grupos.
 - De momento solo en castellano; se traduce a catalán, gallego, euskera e inglés cuando
   esté cerrada (ADR 1).

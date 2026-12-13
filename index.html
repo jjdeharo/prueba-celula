@@ -59,6 +59,13 @@
   .leyenda { display: flex; gap: 18px; flex-wrap: wrap; font-size: 14px; color: var(--suave); margin-top: 10px; }
   .leyenda span::before { content: ""; display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
   .leyenda .l-bien::before { background: var(--bien); } .leyenda .l-mal::before { background: var(--mal); }
+  .pie-resumen { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; justify-content: space-between; margin-top: 10px; }
+  .pie-resumen .leyenda { margin-top: 0; }
+  #cronografia { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--raya);
+    background: var(--fondo); color: var(--tinta); font-size: 15px; font-weight: 600; text-decoration: none; }
+  #cronografia:hover, #cronografia:focus-visible { border-color: var(--acento); color: var(--acento); }
+  #cronografia svg { width: 18px; height: 18px; flex: none; }
+  #cronografia[hidden] { display: none; }
 
   /* Tabla */
   .tabla { display: grid; gap: 12px; }
@@ -84,9 +91,7 @@
   .miniatura { display: block; padding: 0; border: 1px solid var(--raya); border-radius: 8px; background: #fff; cursor: zoom-in;
     width: 100%; aspect-ratio: 4 / 3; overflow: hidden; }
   .miniatura img { width: 100%; height: 100%; object-fit: contain; display: block; }
-  blockquote { margin: 0; font-size: 16px; }
-  blockquote p { margin: 0; }
-  blockquote p::before { content: "«"; } blockquote p::after { content: "»"; }
+  .porque { margin: 0; font-size: 16px; }
   .nota { margin: 8px 0 0; font-size: 14px; color: var(--suave); }
   .enlace { display: inline-block; margin-top: 8px; font-size: 14px; }
 
@@ -152,18 +157,21 @@
     <div class="cifras" id="cifras"></div>
     <div class="linea" id="linea"></div>
     <div class="anos"><span>marzo de 2025</span><span>diciembre de 2026</span></div>
-    <div class="leyenda"><span class="l-bien">Correcta</span><span class="l-mal">Con errores</span></div>
+    <div class="pie-resumen">
+      <div class="leyenda"><span class="l-bien">Correcta</span><span class="l-mal">Con errores</span></div>
+      <a id="cronografia" hidden target="_blank" rel="noopener" title="Abre los dibujos en Cronografía, en otra pestaña"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 12h18"/><circle cx="7" cy="12" r="2.2" fill="currentColor"/><circle cx="14" cy="12" r="2.2" fill="currentColor"/><path d="M7 9.8V5M14 14.2V19M18.5 12v-4"/></svg>Ver en línea de tiempo</a>
+    </div>
   </section>
 
   <div class="tabla" id="tabla">
-    <div class="cabecera" aria-hidden="true"><span>Fecha</span><span>Modelo y resultado</span><span>Dibujo</span><span>Lo que dije</span></div>
+    <div class="cabecera" aria-hidden="true"><span>Fecha</span><span>Modelo y resultado</span><span>Dibujo</span><span>Por qué</span></div>
   </div>
 
   <p class="aviso">Las imágenes son las que publiqué en Telegram, tal como las generó cada modelo; las marcas rojas son correcciones mías. Pulsa un dibujo para verlo grande y usa las flechas para pasar de uno a otro.</p>
   <footer>
     <span>© 2026 Juan José de Haro</span>
     <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">Textos, CC BY-SA 4.0</a>
-    <a href="https://github.com/jjdeharo/prueba-celula/releases/tag/v1.0.4" target="_blank" rel="noopener">Versión 1.0.4</a>
+    <a href="https://github.com/jjdeharo/prueba-celula/releases/tag/v1.0.5" target="_blank" rel="noopener">Versión 1.0.5</a>
     <a href="privacidad.html">Privacidad</a>
     <a href="https://jjdeharo.github.io/miae/es/?nivel=4" target="_blank" rel="noopener">Elaborado con IA, nivel 4 del MIAE: el autor ha dirigido, revisado y corregido el contenido</a>
   </footer>
@@ -181,42 +189,40 @@
 <script>
 const PRUEBAS = [
   { f: "2025-03-18", m: "Gemini 2.0 Flash", d: "Generación de imágenes experimental", ok: false, img: "2025-03-18-gemini-2-flash",
-    t: "El dibujo de una célula animal con sus orgánulos... nos vamos acercando, pero todavía tiene mucho que mejorar",
-    n: "Los nombres de los orgánulos son inventados.", u: "https://t.me/ChatGPTedu/24639" },
+    p: "Los rótulos son palabras inventadas («eubrosytine», «filoncy», «culex»…) y, fuera del núcleo, no se reconoce ningún orgánulo.",
+    u: "https://t.me/ChatGPTedu/24639" },
   { f: "2025-03-25", m: "ChatGPT · GPT-4o", d: "El generador de imágenes estrenado ese día", ok: false, img: "2025-03-25-gpt-4o",
-    t: "Desde servidor USA. Un desastre la célula. Aunque me encanta la naranja que le ha puesto", u: "https://t.me/ChatGPTedu/25330" },
+    p: "Rótulos en inglés con palabras deformadas («Nucleie», «Smoph Endoplamic», «Cysopomes») y repetidas: el retículo liso sale cuatro veces. Los orgánulos no se reconocen y en el centro hay media naranja.", u: "https://t.me/ChatGPTedu/25330" },
   { f: "2025-08-07", m: "Gemini", d: "Chat normal", ok: false, img: "2025-08-07-gemini-chat",
-    t: "Sin embargo si me salgo al chat normal el resultado es igual de malo que siempre", u: "https://t.me/ChatGPTedu/35190" },
+    p: "Rótulos en inglés y casi todos fuera de sitio: «Nucleus» señala el aparato de Golgi; «Nucleolus» y «Golgi Apparatus», la membrana; y el retículo rugoso, el lisosoma y la vacuola, mitocondrias. Además, la célula tiene una especie de pared gruesa con salientes.", u: "https://t.me/ChatGPTedu/35190" },
   { f: "2025-11-19", m: "Gemini 3 Pro", ok: false, img: "2025-11-19-gemini-3-pro",
-    t: "La célula según Gemini 3 Pro", u: "https://t.me/ChatGPTedu/42348" },
+    p: "Casi todos los rótulos tienen faltas («Memerona plasmática», «Retículo endelasaático», «Envolutra nuclear», «Citoclasma», «Mitcondria») o están en inglés («Ribosomes»). Varios señalan otra cosa: «Cetriolos» y «Citoclasma» apuntan al retículo, y «Lisosomas», a una mitocondria. La envoltura nuclear se rotula dos veces.", u: "https://t.me/ChatGPTedu/42348" },
   { f: "2025-11-20", m: "Nano Banana Pro", d: "Pidiéndola desde cero", ok: false, img: "2025-11-20-nano-banana-pro",
-    t: "Sigue sin pasar la prueba de la célula, mejora, pero sigue siendo inaceptable a nivel escolar. La imagen de la célula tiene al menos 5 errores", u: "https://t.me/ChatGPTedu/42410" },
-  { f: "2025-12-17", m: "ChatGPT", d: "Nuevo generador de imágenes, copiando un dibujo de Wikipedia", ok: false, img: "2025-12-17-chatgpt-images",
-    t: "Ni siquiera es capaz de seguir un modelo ya creado y estropea los orgánulos correctamente etiquetados", u: "https://t.me/ChatGPTedu/43630" },
+    p: "«Centriolos» señala una mitocondria, y «Vaculoria», palabra inventada, otra. El retículo liso se rotula dos veces sobre el rugoso, y los centriolos que sí están dibujados se quedan sin nombre, igual que las mitocondrias.", u: "https://t.me/ChatGPTedu/42410" },
   { f: "2026-02-28", m: "Nano Banana 2", ok: false, img: "2026-02-28-nano-banana-2",
-    t: "Tampoco pasa la prueba de la célula. Muchas etiquetas están mal puestas", u: "https://t.me/ChatGPTedu/46401" },
+    p: "Muchas etiquetas mal puestas: «Núcleo» señala una vesícula de la membrana; «Membrana plasmática», un centriolo; «Retículo endoplasmático liso» y «Lisosoma», mitocondrias; y «Mitocondria», un lisosoma. El retículo rugoso se rotula dos veces.", u: "https://t.me/ChatGPTedu/46401" },
   { f: "2026-04-21", m: "OpenAI Image 2", ok: false, img: "2026-04-21-image-2",
-    t: "Aunque hay mejoras evidentes, sigue sin etiquetar bien una célula", u: "https://t.me/ChatGPTedu/48180" },
+    p: "Los textos están bien, pero muchas líneas acaban en otro sitio: «Nucléolo» en el retículo rugoso, el retículo rugoso en una vesícula, el retículo liso en el aparato de Golgi, «Centrosoma» en los filamentos y «Citoesqueleto» en una vesícula. El aparato de Golgi no tiene línea y el retículo liso no está dibujado.", u: "https://t.me/ChatGPTedu/48180" },
   { f: "2026-05-13", m: "Flipbook", d: "Navegador visual que genera cada página en el momento", ok: false, img: "2026-05-13-flipbook",
-    t: "Muy interesante, pero cuidado con las imprecisiones. Sigo esperando el día de pedir una célula y que la hagan a la primera", u: "https://t.me/ChatGPTedu/48686" },
+    p: "Ocho rótulos señalan otra cosa: «Cromatina», «Nucléolo», «Citoesqueleto», los dos de «Lisosomas», dos de «Mitocondrias» y «Flagelo». Además, el retículo liso sale dos veces, y dentro de la célula hay unas cajas como habitaciones que no son ningún orgánulo.", u: "https://t.me/ChatGPTedu/48686" },
   { f: "2026-07-10", m: "ChatGPT · GPT-5.6", ok: true, img: "2026-07-10-chatgpt-5-6",
-    t: "Sorprendentemente tanto con ChatGPT 5.6 como con 5.5 el resultado ha sido correcto", u: "https://t.me/ChatGPTedu/50201" },
+    p: "Están todos los orgánulos de un libro de texto, bien dibujados y con cada rótulo en su sitio, también el centrosoma con los centriolos en ángulo recto.", u: "https://t.me/ChatGPTedu/50201" },
   { f: "2026-07-10", m: "ChatGPT · GPT-5.5", ok: true, img: "2026-07-10-chatgpt-5-5",
-    t: "Es posible que hayan actualizado el motor de imágenes de forma que empieza a dar resultados creíbles, sin alucinaciones", u: "https://t.me/ChatGPTedu/50202" },
+    p: "Todos los rótulos señalan lo que dicen: núcleo, los dos retículos, aparato de Golgi, mitocondrias y centrosoma con centriolos.", u: "https://t.me/ChatGPTedu/50202" },
   { f: "2026-07-10", m: "Copilot · GPT-5.6", d: "Pensamiento extendido", ok: false, img: "2026-07-10-copilot-5-6",
-    t: "Tienen los fallos típicos que tienen las IA", n: "Prueba de otra persona del grupo; las correcciones en rojo son mías.", u: "https://t.me/EduMediaIAG/11049" },
+    p: "La línea del retículo rugoso acaba en una mitocondria, y la de las mitocondrias, en el citoplasma.", n: "Prueba de otra persona del grupo; las correcciones en rojo son mías.", u: "https://t.me/EduMediaIAG/11049" },
   { f: "2026-07-10", m: "Copilot · GPT-5.5", d: "Pensamiento extendido", ok: false, img: "2026-07-10-copilot-5-5",
-    t: "Tienen los fallos típicos que tienen las IA", n: "Prueba de otra persona del grupo; las correcciones en rojo son mías.", u: "https://t.me/EduMediaIAG/11051" },
+    p: "«Núcleo» señala el retículo rugoso; «Ribosomas», el interior del núcleo; el retículo rugoso, una mitocondria; y las mitocondrias, una vesícula.", n: "Prueba de otra persona del grupo; las correcciones en rojo son mías.", u: "https://t.me/EduMediaIAG/11051" },
   { f: "2026-09-10", m: "ChatGPT", d: "Tras la mejora de imágenes del 8 de septiembre", ok: false, img: "2026-09-10-chatgpt-a",
-    t: "Pues parece que ha empeorado, he hecho dos y las dos contienen errores. En uno los centriolos están mal dibujados (deben formar un ángulo de 90º entre ellos)", u: "https://t.me/EduMediaIAG/11373" },
+    p: "Los centriolos están mal dibujados: son dos haces de tubos cruzados en vez de dos cilindros en ángulo recto.", u: "https://t.me/EduMediaIAG/11373" },
   { f: "2026-09-10", m: "ChatGPT", d: "Segundo intento", ok: false, img: "2026-09-10-chatgpt-b",
-    t: "Y en el otro se inventa un orgánulo. Lo que sí es cierto es que con una revisión los dibujos que hace están prácticamente listos para su uso", u: "https://t.me/EduMediaIAG/11374" },
+    p: "Se inventa un orgánulo: un rótulo «Croplasma» que no corresponde a nada. Por lo demás, está casi listo para usar.", u: "https://t.me/EduMediaIAG/11374" },
   { f: "2026-11-15", m: "FigureLabs", d: "Pedida para Bachillerato", ok: false, img: "2026-11-15-figurelabs",
-    t: "El dibujo está bastante bien, pero hay que ir con cuidado, ya que contiene errores. Además, es demasiado simple para bachillerato, que fue el nivel que pedí, y faltan orgánulos como los centriolos", u: "https://t.me/ChatGPTedu/54397" },
+    p: "Rotula dos veces el retículo rugoso, y «Lisosomas» señala una mitocondria; los lisosomas, las esferas rojas, se quedan sin nombre. Le faltan los centriolos y es demasiado simple para Bachillerato.", u: "https://t.me/ChatGPTedu/54397" },
   { f: "2026-12-12", m: "ChatGPT · GPT-6.3-Astra", d: "Razonamiento alto", ok: true, img: "2026-12-12-chatgpt-astra",
-    t: "Imagen perfecta. El último modelo de ChatGPT pasa la prueba de la célula, cosa que hace desde la versión 5.5", u: "https://t.me/ChatGPTedu/55518" },
+    p: "Es la más completa: 23 estructuras numeradas y agrupadas por funciones, del poro nuclear a los tres tipos de filamentos del citoesqueleto, sin ningún rótulo fuera de sitio.", u: "https://t.me/ChatGPTedu/55518" },
   { f: "2026-12-12", m: "Gemini 4 Neon", d: "Elegido en la app de Gemini", ok: false, img: "2026-12-12-gemini-4-neon",
-    t: "Con errores. Gemini sigue siendo NO fiable para imágenes didácticas", n: "Las marcas rojas son mías.", u: "https://t.me/ChatGPTedu/55519" }
+    p: "La línea de «Mitocondria» acaba en el aparato de Golgi, y rotula una «Vacuola» grande, que la célula animal no tiene así, dibujada además fuera de la célula.", n: "Las marcas rojas son mías.", u: "https://t.me/ChatGPTedu/55519" }
 ];
 
 const MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
@@ -238,7 +244,7 @@ PRUEBAS.forEach((p, i) => {
       <span class="veredicto">${p.ok ? ICONO_BIEN : ICONO_MAL}${texto}</span></div>
     <div class="c-img"><button class="miniatura" type="button" data-grande="img/${p.img}.jpg" data-pie="${esc(p.m)} · ${fechaLarga(p.f)} · ${texto}" aria-label="Ampliar el dibujo de ${esc(p.m)}">
       <img src="img/min-${p.img}.jpg" alt="Célula animal dibujada por ${esc(p.m)} (${texto.toLowerCase()})" loading="lazy"></button></div>
-    <div class="c-texto">${p.t ? `<blockquote><p>${esc(p.t)}</p></blockquote>` : ""}
+    <div class="c-texto"><p class="porque">${esc(p.p)}</p>
       ${p.n ? `<p class="nota">${esc(p.n)}</p>` : ""}
       ${p.u ? `<a class="enlace" href="${p.u}" target="_blank" rel="noopener">Ver el mensaje en Telegram</a>` : ""}</div>`;
   tabla.appendChild(fila);
@@ -252,6 +258,39 @@ document.getElementById("cifras").innerHTML =
   `<span class="cifra"><b>${PRUEBAS.length}</b> dibujos</span>
    <span class="cifra mal"><b>${mal}</b> con errores</span>
    <span class="cifra bien"><b>${bien}</b> correctos</span>`;
+
+/* La misma lista, como línea de tiempo de Cronografía: el enlace lleva los datos
+   comprimidos detrás de «#d=» (deflate sin cabeceras y base64 de URL, ADR 2). */
+const IMG_WEB = "https://jjdeharo.github.io/prueba-celula/img/";
+function lineaDeTiempo() {
+  return {
+    formato: "cronografia", version: 1, idioma: "es",
+    titulo: "La prueba de la célula",
+    descripcion: `Una célula animal con sus orgánulos rotulados, pedida a cada modelo de IA nuevo que dibuja: ${PRUEBAS.length} dibujos, ${mal} con errores y ${bien} correctos. Más en https://jjdeharo.github.io/prueba-celula/`,
+    autoria: "Juan José de Haro", licencia: "CC BY-SA 4.0",
+    carriles: [
+      { id: "mal", nombre: "Con errores", color: "#c23b2e" },
+      { id: "bien", nombre: "Correcta", color: "#177a4f" }
+    ],
+    hechos: PRUEBAS.map((p, i) => ({
+      id: "prueba-" + (i + 1),
+      titulo: `${i + 1}. ${p.m}`, inicio: p.f, carril: p.ok ? "bien" : "mal",
+      texto: [p.d || "", p.p, p.n || ""].filter(Boolean).join("\n\n"),
+      imagen: { src: IMG_WEB + p.img + ".jpg", alt: `Célula animal dibujada por ${p.m} (${p.ok ? "correcta" : "con errores"})`, autor: p.m },
+      fuentes: p.u ? [{ titulo: "El mensaje en Telegram", url: p.u }] : []
+    }))
+  };
+}
+async function enlaceCronografia() {
+  const flujo = new Blob([new TextEncoder().encode(JSON.stringify(lineaDeTiempo()))]).stream().pipeThrough(new CompressionStream("deflate-raw"));
+  const bytes = new Uint8Array(await new Response(flujo).arrayBuffer());
+  let binario = "";
+  for (let i = 0; i < bytes.length; i += 0x8000) binario += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  return "https://cronografia.github.io/ver/#d=" + btoa(binario).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+if ("CompressionStream" in window) enlaceCronografia().then(u => {
+  const a = document.getElementById("cronografia"); a.href = u; a.hidden = false;
+}).catch(() => {});
 
 /* Ampliación: crece desde la miniatura */
 const visor = document.getElementById("visor"), vImg = visor.querySelector("img"), vPie = visor.querySelector(".pie");
